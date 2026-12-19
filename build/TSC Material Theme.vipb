@@ -1,4 +1,4 @@
-<VI_Package_Builder_Settings Version="2020.1" Created_Date="2026-08-19 14:21:23" Modified_Date="2026-09-17 09:01:59" Creator="daniel.coons" Comments="" ID="0738b43e3a1c6ea4e389f897024eb684">
+<VI_Package_Builder_Settings Version="2020.1" Created_Date="2026-08-19 14:21:23" Modified_Date="2026-12-18 16:26:39" Creator="daniel.coons" Comments="" ID="42de742ace4dad15b9cebfc6ee4e1235">
   <Library_General_Settings>
     <Package_File_Name>TSC_lib_TSC_Material_Theme</Package_File_Name>
     <Library_Version>3.3.0.5</Library_Version>
@@ -286,6 +286,12 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
       <Exclusions>
         <Path>dist</Path>
       </Exclusions>
+      <Exclusions>
+        <Path>docs</Path>
+      </Exclusions>
+      <Exclusions>
+        <Path>tests</Path>
+      </Exclusions>
       <Place_Folder_Contents>
         <Path/>
       </Place_Folder_Contents>
@@ -423,7 +429,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>..\_vip\TSC Material Theme\Material-Scheme</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>7966200979A542C86E0FBC0723E7A716</GUID>
+      <GUID>6E5DB97F9E9FB98A20462521045CD4BA</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -514,7 +520,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>..\src\Material Theme\Get Scheme.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>F3DCF9C9A560EA42187E2B7E9C31F838</GUID>
+      <GUID>38F49FA71D603957AD572042CB04AA48</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -549,7 +555,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>..\src\Material-Palette\View-Palette.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>E2633F13FCAB409B4D8DD5D5970D58B6</GUID>
+      <GUID>DE391B3695713A5CC586194DB0B7189A</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -584,7 +590,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>..\src\Material-Scheme\View-Scheme.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>3E93449180D2D0D64C08445F8BFD055E</GUID>
+      <GUID>D0AB53FB5ABA940DCD2220CE5898209C</GUID>
     </Functions_Palette_Data>
   </Library_Palette_Definition>
 </VI_Package_Builder_Settings>
