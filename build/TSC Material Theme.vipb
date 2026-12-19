@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2020.1" Created_Date="2026-08-19 14:21:23" Modified_Date="2026-12-18 16:26:39" Creator="daniel.coons" Comments="" ID="42de742ace4dad15b9cebfc6ee4e1235">
+<VI_Package_Builder_Settings Version="2020.1" Created_Date="2026-08-19 14:21:23" Modified_Date="2026-12-18 17:02:41" Creator="daniel.coons" Comments="" ID="675752d42cd07d9f1a5ba1ec45e2ba1d">
   <Library_General_Settings>
     <Package_File_Name>TSC_lib_TSC_Material_Theme</Package_File_Name>
-    <Library_Version>3.3.0.5</Library_Version>
+    <Library_Version>3.3.1.5</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..</Library_Source_Folder>
     <Library_Output_Folder>..\dist</Library_Output_Folder>
@@ -55,18 +55,9 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
       <Copyright>Copyright (c) 2025 - 2026, Technology Service Corporation</Copyright>
       <Packager/>
       <URL>https://github.com/danielcoons/tsc-material-theme</URL>
-      <Release_Notes>## [3.3.0] - 2026.09.17
-### Added
-- VIs to test save (`true` or `false`) when in an EXE or when in a PPL
-- Added a documentation VI to track the screenshot documentation for the different button types in Material Library
-
-### Changed
-- Removed all references to `RGB to Color.vi` since it doesn't have a reentrant version and was using in some paralellized loops
-
+      <Release_Notes>## [3.3.1] - 2026.12.19
 ### Fixed
-- Cleared the system control color error [#41](https://github.com/danielcoons/tsc-material-theme/issues/41)
-- Reduced the file size of the vip file [#42](https://github.com/danielcoons/tsc-material-theme/issues/42)
-- Ignored the `save` action if the VI is inside a built packed project library</Release_Notes>
+- Removed extra folders and files in the build spec</Release_Notes>
     </Description>
     <Destinations>
       <Toolkit_VIs>
@@ -429,7 +420,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>..\_vip\TSC Material Theme\Material-Scheme</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>6E5DB97F9E9FB98A20462521045CD4BA</GUID>
+      <GUID>68D4576DACF9024B439C6EDDEC0C6F89</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -520,7 +511,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>..\src\Material Theme\Get Scheme.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>38F49FA71D603957AD572042CB04AA48</GUID>
+      <GUID>0D332815A867213C857A7266E039E827</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -555,7 +546,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>..\src\Material-Palette\View-Palette.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>DE391B3695713A5CC586194DB0B7189A</GUID>
+      <GUID>12B5C9619E2643D6FE02D171874BA89D</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -590,7 +581,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>..\src\Material-Scheme\View-Scheme.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>D0AB53FB5ABA940DCD2220CE5898209C</GUID>
+      <GUID>4EBB785F4B20B1BC8CF9BC4E0D6F807E</GUID>
     </Functions_Palette_Data>
   </Library_Palette_Definition>
 </VI_Package_Builder_Settings>
