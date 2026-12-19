@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update documentation for use of the tool!
 - See if it is possible to run any algorithms when components of the material file are missing or undefined
 
+## [3.3.1] - 2026.12.19
+### Fixed
+- Removed extra folders and files in the build spec
+
 ## [3.3.0] - 2026.09.17
 ### Added
 - VIs to test save (`true` or `false`) when in an EXE or when in a PPL
