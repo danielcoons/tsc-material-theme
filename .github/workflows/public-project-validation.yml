@@ -1,0 +1,44 @@
+name: Public project validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project-files:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Validate expected LabVIEW project files
+        shell: pwsh
+        env:
+          VIPB_PATH: 'build/TSC Material Theme.vipb'
+          VIPC_PATH: 'build/TSC Material Theme.vipc'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vipb = Join-Path $env:GITHUB_WORKSPACE $env:VIPB_PATH
+          if (-not (Test-Path -LiteralPath $vipb -PathType Leaf)) {
+            throw "Required VIPB is missing: $vipb"
+          }
+          Write-Host "Found VIPB: $vipb"
+
+          if (-not [string]::IsNullOrWhiteSpace($env:VIPC_PATH)) {
+            $vipc = Join-Path $env:GITHUB_WORKSPACE $env:VIPC_PATH
+            if (-not (Test-Path -LiteralPath $vipc -PathType Leaf)) {
+              throw "Configured VIPC is missing: $vipc"
+            }
+            Write-Host "Found VIPC: $vipc"
+            $vipcXml = [xml](Get-Content -LiteralPath $vipc -Raw)
+            if (-not $vipcXml.DocumentElement) {
+              throw 'VIPC did not parse as XML.'
+            }
+            Write-Host 'VIPC XML parsed successfully.'
+          }
