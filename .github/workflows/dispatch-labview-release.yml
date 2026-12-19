@@ -1,0 +1,82 @@
+name: Dispatch LabVIEW release build
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch-release:
+    name: Request private LabVIEW release build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate release tag
+        id: validate
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release tag: $RELEASE_TAG"
+            echo "Expected vMAJOR.MINOR.PATCH."
+            exit 1
+          fi
+
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout tagged source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Verify tag points to main
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TAG_SHA="$(git rev-parse HEAD)"
+
+          git fetch origin main
+
+          if ! git merge-base --is-ancestor "$TAG_SHA" FETCH_HEAD; then
+            echo "The release tag does not point to a commit on main."
+            exit 1
+          fi
+
+          echo "sha=$TAG_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Create private controller token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.CI_DISPATCH_APP_ID }}
+          private-key: ${{ secrets.CI_DISPATCH_APP_PRIVATE_KEY }}
+          owner: danielcoons
+          repositories: labview-ci-runner
+
+      - name: Dispatch release build request
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            await github.rest.repos.createDispatchEvent({
+              owner: 'danielcoons',
+              repo: 'labview-ci-runner',
+              event_type: 'labview-release-build-request',
+              client_payload: {
+                repository: `${context.repo.owner}/${context.repo.repo}`,
+                tag: `${context.ref.replace('refs/tags/', '')}`,
+                sha: `${{ steps.source.outputs.sha }}`,
+                ref: context.ref
+              }
+            });
+
+            core.info('Release build request sent to the private controller.');

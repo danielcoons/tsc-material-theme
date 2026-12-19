@@ -1,0 +1,77 @@
+name: Dispatch LabVIEW release published
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch-published:
+    name: Notify private controller of published release
+    if: github.event.release.draft == false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate published release
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release tag: $RELEASE_TAG"
+            exit 1
+          fi
+
+          if [[ ! "$RELEASE_ID" =~ ^[0-9]+$ ]]; then
+            echo "Invalid release ID."
+            exit 1
+          fi
+
+      - name: Checkout released source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0
+
+      - name: Resolve released commit
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TAG_SHA="$(git rev-parse HEAD)"
+          echo "sha=$TAG_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Create private controller token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.CI_DISPATCH_APP_ID }}
+          private-key: ${{ secrets.CI_DISPATCH_APP_PRIVATE_KEY }}
+          owner: danielcoons
+          repositories: labview-ci-runner
+
+      - name: Dispatch published release notification
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            await github.rest.repos.createDispatchEvent({
+              owner: 'danielcoons',
+              repo: 'labview-ci-runner',
+              event_type: 'labview-release-published',
+              client_payload: {
+                repository: `${context.repo.owner}/${context.repo.repo}`,
+                tag: `${context.payload.release.tag_name}`,
+                sha: `${{ steps.source.outputs.sha }}`,
+                release_id: `${context.payload.release.id}`
+              }
+            });
+
+            core.info('Published release notification sent to the private controller.');
