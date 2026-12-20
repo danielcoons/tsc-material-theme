@@ -19,6 +19,8 @@ jobs:
     env:
       VIPB_PATH: 'build/TSC Material Theme.vipb'
       VIPC_PATH: 'build/TSC Material Theme.vipc'
+      LABVIEW_PROJECT_PATH: 'tsc-material-theme.lvproj'
+      TEST_PROJECT_PATH: 'tests/TSC Material Theme Tests.lvproj'
 
     steps:
       - name: Checkout source

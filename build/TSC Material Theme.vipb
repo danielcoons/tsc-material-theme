@@ -257,7 +257,7 @@ Create Theme JSON: &lt;https://material-foundation.github.io/material-theme-buil
         <Path>src/.tsc-material-theme.UserState</Path>
       </Exclusions>
       <Exclusions>
-        <Path>src/tsc-material-theme.lvproj</Path>
+        <Path>tsc-material-theme.lvproj</Path>
       </Exclusions>
       <Exclusions>
         <Path>.gitignore</Path>
